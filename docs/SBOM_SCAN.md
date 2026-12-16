@@ -6,8 +6,9 @@ description: Check CycloneDX, SPDX and Syft JSON software bills of materials off
 # Scan an SBOM
 
 Use a local SBOM to look for package lifecycle risks with Offing's bundled or
-locally installed lifecycle data. Offing reads CycloneDX JSON 1.3–1.7, SPDX 2.3
-JSON and Syft's native JSON. It does not fetch the image or run a package manager.
+locally installed lifecycle data. Offing uses Ebb to read CycloneDX JSON 1.3–1.7,
+SPDX 2.3 JSON and SPDX 3.0 JSON-LD. It also supports Syft's native JSON.
+It does not fetch the image or run a package manager.
 The input limit is 64 MiB.
 
 ```sh
@@ -32,7 +33,8 @@ syft <image> -o cyclonedx-json | offing scan --sbom -
 Syft supplies the inventory. The Offing stage only reads that inventory and
 local lifecycle data. The standard scan reporters and `--fail-on` severity
 gate are available. In JSON, `findings[].location.jsonPointer` locates the
-component inside the file. Reports label input from stdin as `stdin.sbom.json`.
+component inside the file. For a standalone SPDX 3 package, it points to the
+identifying field at the document root. Reports label input from stdin as `stdin.sbom.json`.
 `unclassified.references` lists the components
 skipped because they have no PURL. An SBOM with no findings may still include
 packages for which the local data has no rule.
