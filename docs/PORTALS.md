@@ -92,11 +92,11 @@ import { EntityOffingLifecycleCard } from '@offing-dev/backstage-plugin';
 </EntityLayout.Route>
 ```
 
-To try the cards without a Backstage install, from this repository:
+To try the cards without installing Backstage, use Node.js 22.18+ or 24+ and run these commands from the repository root after `npm ci`. Node runs the TypeScript sample directly.
 
 ```bash
-node integrations/backstage/sample-app/verify.mjs
-node integrations/backstage/sample-app/serve.mjs
+node integrations/backstage/sample-app/verify.ts
+node integrations/backstage/sample-app/serve.ts
 # open http://127.0.0.1:4173/
 ```
 

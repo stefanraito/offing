@@ -6,11 +6,14 @@ description: The naming and module layout conventions Offing follows, the check 
 # Code style
 
 This page records the naming and module layout conventions the code already follows. Each convention is either
-enforced by `npm run check` (a lint rule in [`eslint.config.js`](../eslint.config.js) or the quality checker in
+enforced by `npm run check` (a lint rule in [`eslint.config.ts`](../eslint.config.ts) or the quality checker in
 [`tools/check-quality.ts`](../tools/check-quality.ts)) or marked **review** for the pull request reviewer.
 
 Formatting is not listed here. Biome decides whitespace, quotes, line width, and import layout in
 [`biome.json`](../biome.json); the tool choice is [Decision 0025](decisions/0025-linter-and-formatter.md).
+
+Use `npm run lint` to load `eslint.config.ts` with Node’s native TypeScript support. For a single file, run
+`npx eslint --flag unstable_native_nodejs_ts_config src/domain.ts`.
 
 `npm run lint` reads `src/**/*.ts` and `tools/**/*.ts`. Tests, benchmarks, and examples follow the same conventions
 by **review**; the lint patterns widen when a rule can land without a baseline.
