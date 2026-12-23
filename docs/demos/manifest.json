@@ -1,6 +1,6 @@
 {
   "schemaVersion": "offing.demo-manifest.v1",
-  "offingVersion": "0.1.2",
+  "offingVersion": "0.1.3",
   "recordings": [
     {
       "tape": {
@@ -11,18 +11,18 @@
       "outputs": [
         {
           "path": "docs/assets/demos/forecast.gif",
-          "sha256": "2e82eda16e03d3f76b8755a07a64f3a8c936ebb41b1e56a45674c6523643b93b",
-          "bytes": 526429
+          "sha256": "d6184a4b470cafea8a8239b50add88d06df61572d84eb4a3e3ed7083f1e855bb",
+          "bytes": 504512
         },
         {
           "path": "docs/demos/forecast.gif",
-          "sha256": "2e82eda16e03d3f76b8755a07a64f3a8c936ebb41b1e56a45674c6523643b93b",
-          "bytes": 526429
+          "sha256": "d6184a4b470cafea8a8239b50add88d06df61572d84eb4a3e3ed7083f1e855bb",
+          "bytes": 504512
         },
         {
           "path": "docs/demos/forecast.mp4",
-          "sha256": "5fda102e8989571b58f79f038cdcfbb416c8e210d6b4bef99bca97e38d05e868",
-          "bytes": 1238347
+          "sha256": "d1da3b9c326df1a1e5343dbaf5874573905e8d60cc29dc7d5d5c093078f63421",
+          "bytes": 1238346
         },
         {
           "path": "docs/demos/forecast.srt",
@@ -40,13 +40,13 @@
       "outputs": [
         {
           "path": "docs/demos/guard.gif",
-          "sha256": "197f4809085e17f9e3d73254e6025550b7cdc25e9336060a0cb2d050cc41994b",
-          "bytes": 737064
+          "sha256": "33fc28d29139155d7f704a3721a23116743ec51d2a58633910dc27159ebb7938",
+          "bytes": 756389
         },
         {
           "path": "docs/demos/guard.mp4",
-          "sha256": "03cd180fc841420070693fabfcf1f04884374f10a43cd5a86b9cd16c129e2b59",
-          "bytes": 2070115
+          "sha256": "8d8089776ef1214631bb4db0384e75676c92544c396387feac86a23194e2303e",
+          "bytes": 2066964
         },
         {
           "path": "docs/demos/guard.srt",
@@ -64,8 +64,8 @@
       "outputs": [
         {
           "path": "docs/demos/agent-review.gif",
-          "sha256": "e28f41d04b4420bf81418c564f1faf1ef1a48cc4f8d279e35b2e94465dcc014e",
-          "bytes": 69620
+          "sha256": "e453f92b0456314e3907db1596dbd27dcc708165800cd288e13663223dd3bc5b",
+          "bytes": 70586
         },
         {
           "path": "docs/demos/agent-review.srt",
@@ -90,6 +90,62 @@
           "path": "docs/demos/guard-agent.srt",
           "sha256": "3824edd0eabfdd8b5d0a23ac3f20536be1e9583d1393e7fb77ce7bb24ce856f4",
           "bytes": 598
+        }
+      ]
+    },
+    {
+      "tape": {
+        "path": "demos/fleet.tape",
+        "sha256": "3d2a416c5bb6761589a15c9bb850e8523bd273f16299f7a1bd5f5fa0765b0cc1",
+        "bytes": 1321
+      },
+      "outputs": [
+        {
+          "path": "docs/demos/fleet.gif",
+          "sha256": "f5ad259f80bd70724738dc206a8e3108c4cc0cf347542e4fcd3dc7bb6ffcb7ff",
+          "bytes": 161493
+        }
+      ]
+    },
+    {
+      "tape": {
+        "path": "demos/drift.tape",
+        "sha256": "a4deb986ab61fee5d78488b91581de5585263240ede4c14225bf2d845de97828",
+        "bytes": 1152
+      },
+      "outputs": [
+        {
+          "path": "docs/demos/drift.gif",
+          "sha256": "d9f2d86be38ff750453b5bdf5b80170d9b9f461779e250900dd39085692bf32e",
+          "bytes": 88252
+        }
+      ]
+    },
+    {
+      "tape": {
+        "path": "demos/lineage.tape",
+        "sha256": "7a14a0938eb729dc9fbedc9e4f41e8ce0612c36bd2bbf5c465526670ec99f0b0",
+        "bytes": 1138
+      },
+      "outputs": [
+        {
+          "path": "docs/demos/lineage.gif",
+          "sha256": "1860490ca0dfc66cbdc22b7fd2aae250ba428555963321b607f66eb81a562835",
+          "bytes": 110937
+        }
+      ]
+    },
+    {
+      "tape": {
+        "path": "demos/hero.tape",
+        "sha256": "7cc2a2d97691d420eb9ddef565016e0d599e844d63f0be415be2a26f11210bd8",
+        "bytes": 1223
+      },
+      "outputs": [
+        {
+          "path": "docs/assets/demos/hero.gif",
+          "sha256": "c81745b515674c2fa0545a0f915e50e2fd4b79b22dcec7e0932d84c7328fe05f",
+          "bytes": 155454
         }
       ]
     }
@@ -152,18 +208,60 @@
       "sourceRevision": "b821f1ce170475aea318e7e72dc93a1c1af700ee"
     },
     {
-      "path": "docs/assets/demos/hero.gif",
-      "sha256": "5b9f082191cb3f87c1794fde36c61b3435b270c8b8242d08bf04396f628889b0",
-      "bytes": 279000,
-      "kind": "candidate",
-      "sourceRevision": "225af17efb8396bf449505e0cccc21fb17ecf61e"
-    },
-    {
       "path": "docs/demos/first-run.gif",
       "sha256": "b727d22b172fcc855ac1b12afa6d339066a267c32904541b9b38c48d07eb47f0",
       "bytes": 100979,
       "kind": "candidate",
       "sourceRevision": "f3fbf8cab61fe772c28ab8440fe4cbe484ce8a2d"
+    },
+    {
+      "path": "docs/demos/actions-rescue.gif",
+      "sha256": "b3767fdc84f6131cd213913437ac050ab576f0d2dd547f19a4a41b2147c324b5",
+      "bytes": 88492,
+      "kind": "candidate",
+      "sourceRevision": "1bc6359fb340234c96ec22b49a7ddb89b669fcf1"
+    },
+    {
+      "path": "docs/demos/eol-bot.gif",
+      "sha256": "be6a17cd0b5e5df841a14187f298b89ea37d9ecc635530bbd1773ad5844181b9",
+      "bytes": 124591,
+      "kind": "candidate",
+      "sourceRevision": "1bc6359fb340234c96ec22b49a7ddb89b669fcf1"
+    },
+    {
+      "path": "docs/demos/org-dashboard.gif",
+      "sha256": "c8cbca6eb5e01e3b60c6f0d2240b26d4263a281a3733e21e72078e404ba511bf",
+      "bytes": 95492,
+      "kind": "candidate",
+      "sourceRevision": "1bc6359fb340234c96ec22b49a7ddb89b669fcf1"
+    },
+    {
+      "path": "docs/demos/upgrade-on-demand.gif",
+      "sha256": "d06998960b9ad3ba764774af994e78d264404105833533ce044761d240742771",
+      "bytes": 79083,
+      "kind": "candidate",
+      "sourceRevision": "1bc6359fb340234c96ec22b49a7ddb89b669fcf1"
+    },
+    {
+      "path": "docs/demos/agents-fresh-claude-code.gif",
+      "sha256": "ed1885195dc2fd2ea19850584e1ea81340ca938965d20f6a650eb2d6947dfe42",
+      "bytes": 83770,
+      "kind": "candidate",
+      "sourceRevision": "1bc6359fb340234c96ec22b49a7ddb89b669fcf1"
+    },
+    {
+      "path": "docs/demos/agents-fresh-codex.gif",
+      "sha256": "379083afacb234bc0769ccbf4860fa946bd2f92a5c846c59cbd1d32837366ec7",
+      "bytes": 83993,
+      "kind": "candidate",
+      "sourceRevision": "1bc6359fb340234c96ec22b49a7ddb89b669fcf1"
+    },
+    {
+      "path": "docs/demos/agents-fresh-cursor.gif",
+      "sha256": "8ddea77831940edc17b166e95e36586230ed000289a99ba03cbc341d36825128",
+      "bytes": 83705,
+      "kind": "candidate",
+      "sourceRevision": "1bc6359fb340234c96ec22b49a7ddb89b669fcf1"
     }
   ]
 }

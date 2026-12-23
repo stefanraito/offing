@@ -20,6 +20,27 @@ offing() {
   node "${OFFING_CLI:?run the tape through demos/build.sh}" "$@"
 }
 
+offing_demo_copy() {
+  local project
+  project=$(mktemp -d "${TMPDIR:-/tmp}/offing-demo.XXXXXX") && cp -R "$1/." "$project" && cd "$project" || return
+}
+
+offing_demo_rescue() {
+  local project
+  project=$(mktemp -d "${TMPDIR:-/tmp}/offing-demo.XXXXXX") && mkdir -p "$project/.github/workflows" && cd "$project" || return
+  cat > .github/workflows/ci.yml <<'YAML'
+on: push
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    container: node:18
+    steps:
+      - uses: actions/checkout@v3
+      - uses: actions/upload-artifact@v3
+      - run: echo "::set-output name=a::b"
+YAML
+}
+
 offing_demo_repository() {
   offing_demo_setup || return
   git init -q --template=
@@ -67,6 +88,9 @@ _offing_color() {
     -e "s/ (high|critical) / ${e}[1;91m\1${e}[0m /" \
     -e "s/ (medium) / ${e}[1;93m\1${e}[0m /" \
     -e "s/^(Status: )(affected)/\1${e}[91m\2${e}[0m/" \
+    -e "s/\[(high|critical)\]/[${e}[1;91m\1${e}[0m]/" \
+    -e "s/\[(medium)\]/[${e}[1;93m\1${e}[0m]/" \
+    -e "s/^( +Replacement: )(.*)$/\1${e}[92m\2${e}[0m/" \
     -e "s/^(Replacement: )(.*)$/${e}[2m\1${e}[0m${e}[92m\2${e}[0m/" \
     -e "s/^(Status|Data|Event|Affected versions|Deadline|Sources?|ID|Rule|Location|Repository|Findings|Confidence|Detected):/${e}[2m&${e}[0m/" \
     -e "/^--- /,\${ s/^\+[^+].*/${e}[92m&${e}[0m/; s/^-[^-].*/${e}[91m&${e}[0m/; s/^@@.*/${e}[96m&${e}[0m/; }" \
