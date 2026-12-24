@@ -24,11 +24,15 @@ const keepInPlace: Plugin = {
 // The scan cache is keyed by each detector's source text, which bundling rewrites. The hook must share that cache.
 const hashes = Object.fromEntries(builtInDetectors.map((detector) => [detector.id, detectorCode(detector)]));
 
-// The bundle copies these two packages, so it carries their license notices.
+// The bundle copies these packages, so it carries their license notices.
 const notices = await Promise.all(
-  ["yaml", "smol-toml"].map(async (name) => {
+  [
+    ["yaml", "yaml", "../LICENSE"],
+    ["smol-toml", "smol-toml", "../LICENSE"],
+    ["jsonc-parser", "jsonc-parser/package.json", "LICENSE.md"],
+  ].map(async ([name = "", entry = "", file = ""]) => {
     // Resolved from this module, not the working directory: Stryker builds its sandbox before linking node_modules.
-    const license = await readFile(new URL("../LICENSE", import.meta.resolve(name)), "utf8");
+    const license = await readFile(new URL(file, import.meta.resolve(entry)), "utf8");
     return name + "\n" + license;
   }),
 );
@@ -41,6 +45,8 @@ await build({
   format: "esm",
   external: ["@velella/ebb", "@velella/ebb/*"],
   plugins: [keepInPlace],
+  // `jsonc-parser` ships a UMD `main` whose relative requires do not survive bundling.
+  mainFields: ["module", "main"],
   define: { OFFING_DETECTOR_CODE: JSON.stringify(hashes) },
   // Keeps the release tarball, which adds release-manifest.json, within its size budget.
   minify: true,
