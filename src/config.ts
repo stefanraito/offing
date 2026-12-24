@@ -29,6 +29,8 @@ export interface OffingConfig {
   autopilot?: AutopilotConfig;
   /** Fixer ids whose verified fix pull requests may auto-merge. */
   autoMerge?: string[];
+  /** Days a release must have been out before it may be selected as a target. */
+  cooldown?: number;
   /** When, how many and how grouped Offing pull requests are opened. */
   pullRequests?: PullRequestLimits;
   configPath?: string;
@@ -54,6 +56,7 @@ export const KNOWN_CONFIG_KEYS = new Set([
   "extends",
   "autopilot",
   "autoMerge",
+  "cooldown",
   "pullRequests",
 ]);
 
@@ -69,7 +72,7 @@ export function validateConfig(raw: unknown, filePath = CONFIG_FILE_NAME): Offin
   const unknownKeys = Object.keys(record).filter((key) => !KNOWN_CONFIG_KEYS.has(key));
   if (unknownKeys.length > 0) {
     throw new ConfigError(
-      `Unknown key in ${filePath}: "${unknownKeys[0]}" (allowed keys: fail-on, ignore, data-version, baseline, policy, extends, autopilot, autoMerge, pullRequests).`,
+      `Unknown key in ${filePath}: "${unknownKeys[0]}" (allowed keys: fail-on, ignore, data-version, baseline, policy, extends, autopilot, autoMerge, cooldown, pullRequests).`,
     );
   }
 
@@ -93,6 +96,7 @@ export function validateConfig(raw: unknown, filePath = CONFIG_FILE_NAME): Offin
 
   return {
     ...parseAutoMerge(record.autoMerge, filePath),
+    ...parseCooldown(record.cooldown, filePath),
     ...(record.$schema !== undefined ? { $schema: record.$schema } : {}),
     ...(record.schemaVersion ? { schemaVersion: CONFIG_SCHEMA_VERSION } : {}),
     ...(failOn !== undefined ? { failOn } : {}),
@@ -104,6 +108,14 @@ export function validateConfig(raw: unknown, filePath = CONFIG_FILE_NAME): Offin
     ...parseAutopilot(record.autopilot, filePath),
     ...parsePullRequests(record.pullRequests, filePath),
   };
+}
+
+function parseCooldown(value: unknown, filePath: string): Pick<OffingConfig, "cooldown"> {
+  if (value === undefined) return {};
+  if (typeof value !== "number" || !Number.isInteger(value) || value < 0 || value > 3650) {
+    throw new ConfigError(`Invalid cooldown in ${filePath}: expected a whole number of days from 0 to 3650.`);
+  }
+  return { cooldown: value };
 }
 
 function parseAutopilot(value: unknown, filePath: string): Pick<OffingConfig, "autopilot"> {
